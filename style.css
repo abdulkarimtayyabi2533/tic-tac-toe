@@ -1,16 +1,17 @@
-/* Day 13 — Tic Tac Toe — "Turquoise lagoon glass" (DRAFT, NOT pushed)
-   Prepared 2026-11-30 for the 2026-12-01 14:30 PKT streak run.
+/* Day 16 — Tic Tac Toe — "Emerald forest glass" (DRAFT, NOT pushed)
+   Prepared 2026-12-03 for the 2026-12-04 14:30 PKT streak run.
    Apply by replacing ~/workspace/tic-tac-toe/style.css with this file,
    then push via the token helper as the cron definition instructs.
    Only style.css changes; index.html / script.js untouched, so all
    functionality stays the same. Same selectors as the current live
-   style.css (copper bronze glass, Day 10).
+   style.css (turquoise lagoon glass, Day 13).
    Distinct from Tic Tac Toe Day 1 (sunset gradient glass), Day 4
-   (ocean sapphire glass), Day 7 (amethyst violet glass) and Day 10
-   (copper bronze glass), and from the other shipped themes: emerald
-   aurora, mint frost, ruby crimson, midnight gold, coral peach,
-   sakura blush, sunshine lemon and graphite silver glass. No
-   turquoise/lagoon theme has shipped on any project yet. */
+   (ocean sapphire glass), Day 7 (amethyst violet glass), Day 10
+   (copper bronze glass) and Day 13 (turquoise lagoon glass), and from
+   the other shipped themes: emerald aurora, mint frost, ruby crimson,
+   midnight gold, coral peach, sakura blush, sunshine lemon, graphite
+   silver, arctic glacier and neon cyber glass. No deep forest-green
+   theme has shipped on any project yet. */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -19,10 +20,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #042f2e, #0f766e, #06b6d4, #134e4a);
+  background: linear-gradient(135deg, #022c22, #14532d, #166534, #052e16);
   background-size: 300% 300%;
-  animation: lagoon-drift 16s ease infinite;
-  color: #ecfeff;
+  animation: forest-drift 16s ease infinite;
+  color: #f0fdf4;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -30,7 +31,7 @@ body {
   padding: 20px;
 }
 
-@keyframes lagoon-drift {
+@keyframes forest-drift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
@@ -46,7 +47,7 @@ h1 {
   font-size: 2.2rem;
   margin-bottom: 16px;
   letter-spacing: 1px;
-  background: linear-gradient(135deg, #67e8f9, #22d3ee, #2dd4bf);
+  background: linear-gradient(135deg, #86efac, #4ade80, #a3e635);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -61,10 +62,10 @@ h1 {
 .mode-btn {
   flex: 1;
   padding: 10px;
-  border: 1px solid rgba(103, 232, 249, 0.25);
+  border: 1px solid rgba(134, 239, 172, 0.25);
   border-radius: 12px;
-  background: rgba(4, 47, 46, 0.55);
-  color: #67e8f9;
+  background: rgba(2, 44, 34, 0.55);
+  color: #86efac;
   font-size: 0.95rem;
   cursor: pointer;
   backdrop-filter: blur(8px);
@@ -76,10 +77,10 @@ h1 {
 }
 
 .mode-btn.active {
-  background: linear-gradient(135deg, #0e7490, #14b8a6);
+  background: linear-gradient(135deg, #15803d, #65a30d);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.45);
+  box-shadow: 0 6px 20px rgba(74, 222, 128, 0.45);
 }
 
 .scoreboard {
@@ -91,15 +92,15 @@ h1 {
 
 .score {
   flex: 1;
-  background: rgba(4, 47, 46, 0.55);
-  border: 1px solid rgba(103, 232, 249, 0.22);
+  background: rgba(2, 44, 34, 0.55);
+  border: 1px solid rgba(134, 239, 172, 0.22);
   border-radius: 12px;
   padding: 10px 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   font-size: 0.85rem;
-  color: #5eead4;
+  color: #4ade80;
   backdrop-filter: blur(8px);
 }
 
@@ -125,19 +126,19 @@ h1 {
   aspect-ratio: 1;
   font-size: 2.6rem;
   font-weight: 700;
-  border: 1px solid rgba(103, 232, 249, 0.28);
+  border: 1px solid rgba(134, 239, 172, 0.28);
   border-radius: 14px;
-  background: rgba(4, 47, 46, 0.55);
-  color: #ecfeff;
+  background: rgba(2, 44, 34, 0.55);
+  color: #f0fdf4;
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
 }
 
 .cell:hover:not(:disabled) {
-  background: rgba(13, 148, 136, 0.7);
+  background: rgba(22, 101, 52, 0.7);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(34, 211, 238, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(74, 222, 128, 0.3);
 }
 
 .cell:disabled {
@@ -151,23 +152,23 @@ h1 {
 }
 
 .cell.x {
-  color: #22d3ee;
+  color: #4ade80;
   animation: pop 0.25s ease;
 }
 
 .cell.o {
-  color: #2dd4bf;
+  color: #a3e635;
   animation: pop 0.25s ease;
 }
 
 @keyframes winGlow {
-  0%, 100% { box-shadow: 0 0 12px rgba(34, 211, 238, 0.6); }
-  50% { box-shadow: 0 0 26px rgba(34, 211, 238, 0.95); }
+  0%, 100% { box-shadow: 0 0 12px rgba(74, 222, 128, 0.6); }
+  50% { box-shadow: 0 0 26px rgba(74, 222, 128, 0.95); }
 }
 
 .cell.win {
-  background: rgba(13, 148, 136, 0.8);
-  border-color: rgba(103, 232, 249, 0.6);
+  background: rgba(22, 101, 52, 0.8);
+  border-color: rgba(134, 239, 172, 0.6);
   animation: winGlow 1s ease-in-out infinite;
 }
 
@@ -181,12 +182,12 @@ h1 {
   padding: 11px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #0e7490, #14b8a6);
+  background: linear-gradient(135deg, #15803d, #65a30d);
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.4);
+  box-shadow: 0 6px 18px rgba(74, 222, 128, 0.4);
   transition: filter 0.15s ease, transform 0.1s ease;
 }
 
@@ -196,7 +197,7 @@ h1 {
 }
 
 .actions button:last-child {
-  background: rgba(4, 47, 46, 0.55);
-  border: 1px solid rgba(103, 232, 249, 0.28);
+  background: rgba(2, 44, 34, 0.55);
+  border: 1px solid rgba(134, 239, 172, 0.28);
   box-shadow: none;
 }
