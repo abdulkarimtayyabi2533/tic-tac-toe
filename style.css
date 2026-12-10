@@ -1,19 +1,19 @@
-/* Day 19 — Tic Tac Toe — "Pearl ivory glass"
-   Live 2026-12-07: light pearl/ivory animated gradient, white glass
-   cards, navy gradient title and buttons, gold win glow, blue X and
-   rose O marks. Only style.css changed; index.html / script.js
-   untouched, so all functionality stays the same.
+/* Day 22 — Tic Tac Toe — "Magenta bloom glass" Live 2026-12-10
+   Vivid magenta/fuchsia animated gradient, frosted white-pink glass
+   board, magenta gradient title and buttons, magenta X, cyan O,
+   glowing magenta win cells.
    Only style.css changes; index.html / script.js untouched, so all
    functionality stays the same. Same selectors as the current live
-   style.css (emerald forest glass, Day 16).
+   style.css (pearl ivory glass, Day 19).
    Distinct from Tic Tac Toe Day 1 (sunset gradient glass), Day 4
    (ocean sapphire glass), Day 7 (amethyst violet glass), Day 10
-   (copper bronze glass), Day 13 (turquoise lagoon glass) and Day 16
-   (emerald forest glass), and from the other shipped themes: aurora
-   glass, mint frost, ruby crimson, midnight gold, coral peach, sakura
-   blush, sunshine lemon, graphite silver, arctic glacier, neon cyber,
-   lavender mist and rose gold glass (Day 18, Scientific Calculator).
-   No light pearl/ivory theme has shipped on any project yet. */
+   (copper bronze glass), Day 13 (turquoise lagoon glass), Day 16
+   (emerald forest glass) and Day 19 (pearl ivory glass), and from
+   the other shipped themes: aurora glass, mint frost, ruby crimson,
+   midnight gold, coral peach, sakura blush, sunshine lemon, graphite
+   silver, arctic glacier, neon cyber, lavender mist, rose gold,
+   mocha caramel and royal indigo glass (Day 21, Scientific
+   Calculator). No vivid magenta/fuchsia theme has shipped yet. */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -22,10 +22,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #ffffff, #f8fafc, #e8e6e1, #fdf6e3);
+  background: linear-gradient(135deg, #fdf2f8, #fbcfe8, #f472b6, #c026d3);
   background-size: 300% 300%;
-  animation: pearl-drift 16s ease infinite;
-  color: #1e293b;
+  animation: magenta-drift 16s ease infinite;
+  color: #3b0764;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -33,7 +33,7 @@ body {
   padding: 20px;
 }
 
-@keyframes pearl-drift {
+@keyframes magenta-drift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
@@ -49,7 +49,7 @@ h1 {
   font-size: 2.2rem;
   margin-bottom: 16px;
   letter-spacing: 1px;
-  background: linear-gradient(135deg, #0f172a, #1e3a8a, #475569);
+  background: linear-gradient(135deg, #be185d, #db2777, #a21caf);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -64,10 +64,10 @@ h1 {
 .mode-btn {
   flex: 1;
   padding: 10px;
-  border: 1px solid rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(190, 24, 93, 0.25);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.65);
-  color: #1e3a8a;
+  color: #be185d;
   font-size: 0.95rem;
   cursor: pointer;
   backdrop-filter: blur(8px);
@@ -79,10 +79,10 @@ h1 {
 }
 
 .mode-btn.active {
-  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  background: linear-gradient(135deg, #db2777, #a21caf);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.35);
+  box-shadow: 0 6px 20px rgba(219, 39, 119, 0.35);
 }
 
 .scoreboard {
@@ -95,20 +95,20 @@ h1 {
 .score {
   flex: 1;
   background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(15, 23, 42, 0.15);
+  border: 1px solid rgba(190, 24, 93, 0.18);
   border-radius: 12px;
   padding: 10px 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   font-size: 0.85rem;
-  color: #1e3a8a;
+  color: #be185d;
   backdrop-filter: blur(8px);
 }
 
 .score strong {
   font-size: 1.4rem;
-  color: #0f172a;
+  color: #3b0764;
 }
 
 .status {
@@ -128,10 +128,10 @@ h1 {
   aspect-ratio: 1;
   font-size: 2.6rem;
   font-weight: 700;
-  border: 1px solid rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(190, 24, 93, 0.2);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.65);
-  color: #1e293b;
+  color: #3b0764;
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
@@ -140,7 +140,7 @@ h1 {
 .cell:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.9);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15), 0 0 18px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 8px 20px rgba(59, 7, 100, 0.15), 0 0 18px rgba(219, 39, 119, 0.35);
 }
 
 .cell:disabled {
@@ -154,23 +154,23 @@ h1 {
 }
 
 .cell.x {
-  color: #1d4ed8;
+  color: #db2777;
   animation: pop 0.25s ease;
 }
 
 .cell.o {
-  color: #9f1239;
+  color: #0891b2;
   animation: pop 0.25s ease;
 }
 
 @keyframes winGlow {
-  0%, 100% { box-shadow: 0 0 12px rgba(212, 175, 55, 0.55); }
-  50% { box-shadow: 0 0 26px rgba(212, 175, 55, 0.9); }
+  0%, 100% { box-shadow: 0 0 12px rgba(219, 39, 119, 0.55); }
+  50% { box-shadow: 0 0 26px rgba(219, 39, 119, 0.9); }
 }
 
 .cell.win {
-  background: rgba(253, 246, 227, 0.95);
-  border-color: rgba(212, 175, 55, 0.65);
+  background: rgba(253, 231, 243, 0.95);
+  border-color: rgba(219, 39, 119, 0.65);
   animation: winGlow 1s ease-in-out infinite;
 }
 
@@ -184,12 +184,12 @@ h1 {
   padding: 11px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  background: linear-gradient(135deg, #db2777, #a21caf);
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35);
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.35);
   transition: filter 0.15s ease, transform 0.1s ease;
 }
 
@@ -200,7 +200,7 @@ h1 {
 
 .actions button:last-child {
   background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(15, 23, 42, 0.18);
-  color: #1e293b;
+  border: 1px solid rgba(190, 24, 93, 0.2);
+  color: #3b0764;
   box-shadow: none;
 }
