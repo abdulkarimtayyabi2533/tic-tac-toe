@@ -1,17 +1,11 @@
-/* Day 25 — Tic Tac Toe — "Rainbow prism glass" Live 2026-12-13
-   Soft rainbow prism animated gradient, frosted white glass board,
-   rainbow gradient title and buttons, crimson X, royal blue O,
-   golden glowing win cells.
+/* Day 28 — Tic Tac Toe — "Northern lights glass" Live 2026-12-16
+   Deep navy/teal/violet animated gradient background, dark frosted
+   glass board, aurora gradient title and buttons, mint X, sky-blue O
+   and lime glowing win cells.
    Only style.css changes; index.html / script.js untouched, so all
-   functionality stays the same. Same selectors as the current live
-   style.css (magenta bloom glass, Day 22).
-   Distinct from all shipped themes Days 1-24 (sunset, aurora, mint
-   frost, ocean sapphire, ruby crimson, midnight gold, amethyst
-   violet, coral peach, sakura blush, copper bronze, sunshine lemon,
-   graphite silver, turquoise lagoon, arctic glacier, neon cyber,
-   emerald forest, lavender mist, rose gold, pearl ivory, mocha
-   caramel, royal indigo, magenta bloom, wine berry, sage olive).
-   No multi-hue rainbow prism theme has shipped yet. */
+   functionality stays the same. Same selectors as the previous live
+   style.css (rainbow prism glass, Day 25); braces balanced.
+   Theme name checked unused against Days 1-27 in streak-state.json. */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -20,10 +14,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #fecaca, #fed7aa, #fef08a, #bbf7d0, #bfdbfe, #ddd6fe);
+  background: linear-gradient(135deg, #0f172a, #134e4a, #155e75, #14532d, #1e3a8a, #4c1d95);
   background-size: 300% 300%;
-  animation: prism-drift 18s ease infinite;
-  color: #1e293b;
+  animation: aurora-drift 18s ease infinite;
+  color: #f0fdf4;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -31,7 +25,7 @@ body {
   padding: 20px;
 }
 
-@keyframes prism-drift {
+@keyframes aurora-drift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
@@ -47,7 +41,7 @@ h1 {
   font-size: 2.2rem;
   margin-bottom: 16px;
   letter-spacing: 1px;
-  background: linear-gradient(90deg, #dc2626, #ea580c, #ca8a04, #16a34a, #2563eb, #7c3aed);
+  background: linear-gradient(90deg, #34d399, #2dd4bf, #a3e635, #4ade80, #38bdf8, #c084fc);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -62,10 +56,10 @@ h1 {
 .mode-btn {
   flex: 1;
   padding: 10px;
-  border: 1px solid rgba(100, 116, 139, 0.3);
+  border: 1px solid rgba(52, 211, 153, 0.3);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.7);
-  color: #334155;
+  background: rgba(15, 23, 42, 0.55);
+  color: #d1fae5;
   font-size: 0.95rem;
   cursor: pointer;
   backdrop-filter: blur(8px);
@@ -77,10 +71,10 @@ h1 {
 }
 
 .mode-btn.active {
-  background: linear-gradient(90deg, #dc2626, #ea580c, #16a34a, #2563eb, #7c3aed);
+  background: linear-gradient(90deg, #34d399, #2dd4bf, #4ade80, #38bdf8, #c084fc);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 6px 20px rgba(192, 132, 252, 0.35);
 }
 
 .scoreboard {
@@ -92,21 +86,21 @@ h1 {
 
 .score {
   flex: 1;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(100, 116, 139, 0.22);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(52, 211, 153, 0.22);
   border-radius: 12px;
   padding: 10px 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   font-size: 0.85rem;
-  color: #475569;
+  color: #a7f3d0;
   backdrop-filter: blur(8px);
 }
 
 .score strong {
   font-size: 1.4rem;
-  color: #1e293b;
+  color: #f0fdf4;
 }
 
 .status {
@@ -126,19 +120,19 @@ h1 {
   aspect-ratio: 1;
   font-size: 2.6rem;
   font-weight: 700;
-  border: 1px solid rgba(100, 116, 139, 0.25);
+  border: 1px solid rgba(52, 211, 153, 0.25);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.7);
-  color: #1e293b;
+  background: rgba(15, 23, 42, 0.55);
+  color: #f0fdf4;
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
 }
 
 .cell:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(15, 23, 42, 0.85);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(30, 41, 59, 0.15), 0 0 18px rgba(234, 179, 8, 0.45);
+  box-shadow: 0 8px 20px rgba(240, 253, 244, 0.15), 0 0 18px rgba(74, 222, 128, 0.45);
 }
 
 .cell:disabled {
@@ -152,23 +146,23 @@ h1 {
 }
 
 .cell.x {
-  color: #dc2626;
+  color: #34d399;
   animation: pop 0.25s ease;
 }
 
 .cell.o {
-  color: #2563eb;
+  color: #38bdf8;
   animation: pop 0.25s ease;
 }
 
 @keyframes winGlow {
-  0%, 100% { box-shadow: 0 0 12px rgba(234, 179, 8, 0.6); }
-  50% { box-shadow: 0 0 26px rgba(234, 179, 8, 0.95); }
+  0%, 100% { box-shadow: 0 0 12px rgba(74, 222, 128, 0.6); }
+  50% { box-shadow: 0 0 26px rgba(74, 222, 128, 0.95); }
 }
 
 .cell.win {
-  background: rgba(254, 249, 195, 0.95);
-  border-color: rgba(202, 138, 4, 0.7);
+  background: rgba(220, 252, 231, 0.95);
+  border-color: rgba(163, 230, 53, 0.7);
   animation: winGlow 1s ease-in-out infinite;
 }
 
@@ -182,12 +176,12 @@ h1 {
   padding: 11px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(90deg, #dc2626, #ea580c, #16a34a, #2563eb, #7c3aed);
+  background: linear-gradient(90deg, #34d399, #2dd4bf, #4ade80, #38bdf8, #c084fc);
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 6px 18px rgba(192, 132, 252, 0.35);
   transition: filter 0.15s ease, transform 0.1s ease;
 }
 
@@ -197,8 +191,8 @@ h1 {
 }
 
 .actions button:last-child {
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(100, 116, 139, 0.25);
-  color: #1e293b;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  color: #f0fdf4;
   box-shadow: none;
 }
