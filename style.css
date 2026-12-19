@@ -1,11 +1,10 @@
-/* Day 28 — Tic Tac Toe — "Northern lights glass" Live 2026-12-16
-   Deep navy/teal/violet animated gradient background, dark frosted
-   glass board, aurora gradient title and buttons, mint X, sky-blue O
-   and lime glowing win cells.
-   Only style.css changes; index.html / script.js untouched, so all
-   functionality stays the same. Same selectors as the previous live
-   style.css (rainbow prism glass, Day 25); braces balanced.
-   Theme name checked unused against Days 1-27 in streak-state.json. */
+/* Day 31 — Tic Tac Toe — "Golden finale glass" Live 2026-12-19
+   Warm gold/amber animated gradient background, frosted cream glass board, gold gradient title and buttons, amber X, deep bronze O and bright golden glowing win cells - Day 31 finale theme.
+   Only style.css changes; index.html / script.js untouched.
+   Same selectors as the current live style.css; braces verified balanced.
+   Theme name checked unused against Days 1-25 in streak-state.json and
+   against the other prepared final-week drafts (Days 26-31). */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -14,10 +13,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #0f172a, #134e4a, #155e75, #14532d, #1e3a8a, #4c1d95);
+  background: linear-gradient(135deg, #fef3c7, #fde68a, #fcd34d, #f59e0b, #d97706, #92400e);
   background-size: 300% 300%;
-  animation: aurora-drift 18s ease infinite;
-  color: #f0fdf4;
+  animation: finale-drift 18s ease infinite;
+  color: #451a03;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -25,7 +24,7 @@ body {
   padding: 20px;
 }
 
-@keyframes aurora-drift {
+@keyframes finale-drift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
@@ -41,7 +40,7 @@ h1 {
   font-size: 2.2rem;
   margin-bottom: 16px;
   letter-spacing: 1px;
-  background: linear-gradient(90deg, #34d399, #2dd4bf, #a3e635, #4ade80, #38bdf8, #c084fc);
+  background: linear-gradient(90deg, #b45309, #d97706, #f59e0b, #eab308, #ca8a04, #78350f);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -56,10 +55,10 @@ h1 {
 .mode-btn {
   flex: 1;
   padding: 10px;
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  border: 1px solid rgba(180, 83, 9, 0.3);
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.55);
-  color: #d1fae5;
+  background: rgba(255, 255, 255, 0.7);
+  color: #78350f;
   font-size: 0.95rem;
   cursor: pointer;
   backdrop-filter: blur(8px);
@@ -71,10 +70,10 @@ h1 {
 }
 
 .mode-btn.active {
-  background: linear-gradient(90deg, #34d399, #2dd4bf, #4ade80, #38bdf8, #c084fc);
+  background: linear-gradient(90deg, #b45309, #d97706, #eab308, #ca8a04, #78350f);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 6px 20px rgba(192, 132, 252, 0.35);
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
 }
 
 .scoreboard {
@@ -86,21 +85,21 @@ h1 {
 
 .score {
   flex: 1;
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(52, 211, 153, 0.22);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(180, 83, 9, 0.22);
   border-radius: 12px;
   padding: 10px 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   font-size: 0.85rem;
-  color: #a7f3d0;
+  color: #92400e;
   backdrop-filter: blur(8px);
 }
 
 .score strong {
   font-size: 1.4rem;
-  color: #f0fdf4;
+  color: #451a03;
 }
 
 .status {
@@ -120,19 +119,19 @@ h1 {
   aspect-ratio: 1;
   font-size: 2.6rem;
   font-weight: 700;
-  border: 1px solid rgba(52, 211, 153, 0.25);
+  border: 1px solid rgba(180, 83, 9, 0.25);
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.55);
-  color: #f0fdf4;
+  background: rgba(255, 255, 255, 0.7);
+  color: #451a03;
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
 }
 
 .cell:hover:not(:disabled) {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(255, 255, 255, 0.95);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(240, 253, 244, 0.15), 0 0 18px rgba(74, 222, 128, 0.45);
+  box-shadow: 0 8px 20px rgba(30, 41, 59, 0.15), 0 0 18px rgba(250, 204, 21, 0.45);
 }
 
 .cell:disabled {
@@ -146,23 +145,23 @@ h1 {
 }
 
 .cell.x {
-  color: #34d399;
+  color: #b45309;
   animation: pop 0.25s ease;
 }
 
 .cell.o {
-  color: #38bdf8;
+  color: #ca8a04;
   animation: pop 0.25s ease;
 }
 
 @keyframes winGlow {
-  0%, 100% { box-shadow: 0 0 12px rgba(74, 222, 128, 0.6); }
-  50% { box-shadow: 0 0 26px rgba(74, 222, 128, 0.95); }
+  0%, 100% { box-shadow: 0 0 12px rgba(250, 204, 21, 0.6); }
+  50% { box-shadow: 0 0 26px rgba(250, 204, 21, 0.95); }
 }
 
 .cell.win {
-  background: rgba(220, 252, 231, 0.95);
-  border-color: rgba(163, 230, 53, 0.7);
+  background: rgba(254, 243, 199, 0.95);
+  border-color: rgba(245, 158, 11, 0.7);
   animation: winGlow 1s ease-in-out infinite;
 }
 
@@ -176,12 +175,12 @@ h1 {
   padding: 11px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(90deg, #34d399, #2dd4bf, #4ade80, #38bdf8, #c084fc);
+  background: linear-gradient(90deg, #b45309, #d97706, #eab308, #ca8a04, #78350f);
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(192, 132, 252, 0.35);
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
   transition: filter 0.15s ease, transform 0.1s ease;
 }
 
@@ -191,8 +190,8 @@ h1 {
 }
 
 .actions button:last-child {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(52, 211, 153, 0.25);
-  color: #f0fdf4;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  color: #451a03;
   box-shadow: none;
 }
