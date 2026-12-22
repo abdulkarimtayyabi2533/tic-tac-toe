@@ -76,6 +76,40 @@ h1 {
   box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
 }
 
+.difficulty {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.difficulty[hidden] {
+  display: none;
+}
+
+.diff-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid rgba(180, 83, 9, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #78350f;
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.diff-btn:hover {
+  transform: translateY(-1px);
+}
+
+.diff-btn.active {
+  background: linear-gradient(90deg, #b45309, #d97706, #eab308, #ca8a04, #78350f);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
+}
+
 .scoreboard {
   display: flex;
   justify-content: space-between;
