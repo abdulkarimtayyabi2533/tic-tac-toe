@@ -5,6 +5,8 @@ const scoreOEl = document.getElementById("scoreO");
 const scoreDrawEl = document.getElementById("scoreDraw");
 const mode2pBtn = document.getElementById("mode2p");
 const modeCpuBtn = document.getElementById("modeCpu");
+const difficultyEl = document.getElementById("difficulty");
+const diffBtns = document.querySelectorAll(".diff-btn");
 
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
@@ -16,6 +18,7 @@ let board = Array(9).fill("");
 let currentPlayer = "X";
 let gameOver = false;
 let vsComputer = false;
+let difficulty = "medium"; // easy | medium | hard
 let scores = { X: 0, O: 0, Draw: 0 };
 
 function setStatus(text) {
@@ -59,10 +62,54 @@ function placeMark(index, player) {
   cell.disabled = true;
 }
 
-function computerMove() {
-  // Win if possible, block if needed, otherwise take center, corner, or any empty cell.
-  const empty = board.map((v, i) => (v === "" ? i : null)).filter((i) => i !== null);
+function emptyCells() {
+  return board.map((v, i) => (v === "" ? i : null)).filter((i) => i !== null);
+}
 
+function randomMove(empty) {
+  return empty[Math.floor(Math.random() * empty.length)];
+}
+
+// Hard: minimax — the computer plays perfectly and can never lose.
+function minimax(isMaximizing, depth) {
+  const result = checkWinner();
+  if (result?.player === "O") return 10 - depth;
+  if (result?.player === "X") return depth - 10;
+  const empty = emptyCells();
+  if (!empty.length) return 0;
+
+  let best = isMaximizing ? -Infinity : Infinity;
+  for (const i of empty) {
+    board[i] = isMaximizing ? "O" : "X";
+    const score = minimax(!isMaximizing, depth + 1);
+    board[i] = "";
+    best = isMaximizing ? Math.max(best, score) : Math.min(best, score);
+  }
+  return best;
+}
+
+function bestMove() {
+  let bestScore = -Infinity;
+  let move = emptyCells()[0];
+  for (const i of emptyCells()) {
+    board[i] = "O";
+    const score = minimax(false, 0);
+    board[i] = "";
+    if (score > bestScore) { bestScore = score; move = i; }
+  }
+  return move;
+}
+
+function computerMove() {
+  const empty = emptyCells();
+
+  // Easy: plays random moves, so anyone can win.
+  if (difficulty === "easy") return randomMove(empty);
+
+  // Hard: perfect minimax play — best you can get is a draw.
+  if (difficulty === "hard") return bestMove();
+
+  // Medium: win if possible, block if needed, otherwise center, corner, or any empty cell.
   for (const i of empty) {
     board[i] = "O";
     if (checkWinner()?.player === "O") { board[i] = ""; return i; }
@@ -75,12 +122,13 @@ function computerMove() {
   }
   if (board[4] === "") return 4;
   const corners = empty.filter((i) => [0, 2, 6, 8].includes(i));
-  if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
-  return empty[Math.floor(Math.random() * empty.length)];
+  if (corners.length) return randomMove(corners);
+  return randomMove(empty);
 }
 
 function handleMove(index) {
   if (gameOver || board[index] !== "") return;
+  if (vsComputer && currentPlayer === "O") return; // wait for the computer
 
   placeMark(index, currentPlayer);
   const result = checkWinner();
@@ -119,6 +167,13 @@ function setMode(cpu) {
   vsComputer = cpu;
   mode2pBtn.classList.toggle("active", !cpu);
   modeCpuBtn.classList.toggle("active", cpu);
+  difficultyEl.hidden = !cpu;
+  startRound();
+}
+
+function setDifficulty(level) {
+  difficulty = level;
+  diffBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.level === level));
   startRound();
 }
 
@@ -134,5 +189,8 @@ document.getElementById("resetScores").addEventListener("click", () => {
 });
 mode2pBtn.addEventListener("click", () => setMode(false));
 modeCpuBtn.addEventListener("click", () => setMode(true));
+diffBtns.forEach((btn) => {
+  btn.addEventListener("click", () => setDifficulty(btn.dataset.level));
+});
 
 startRound();
