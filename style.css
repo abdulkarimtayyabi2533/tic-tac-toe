@@ -223,9 +223,17 @@ h1 {
   transform: translateY(-1px);
 }
 
-.actions button:last-child {
+.actions button:last-child,
+.actions button#undo {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(180, 83, 9, 0.25);
   color: #451a03;
   box-shadow: none;
+}
+
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
 }
