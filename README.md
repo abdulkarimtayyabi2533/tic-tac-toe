@@ -9,6 +9,7 @@ A simple Tic Tac Toe game built with HTML, CSS, and JavaScript.
   - **Easy** — random moves, great for beginners
   - **Medium** — tries to win and block you
   - **Hard** — perfect minimax play, it can never lose (best result is a draw)
+- **Undo Move** — take back the last move (button or Ctrl+Z); in Vs Computer mode it removes the computer's reply and your move together, and it also works after a win/draw (the score point is returned)
 - Scoreboard for X, O, and draws
 - Winning line highlight
 - Restart round and reset scores
