@@ -7,6 +7,7 @@ const mode2pBtn = document.getElementById("mode2p");
 const modeCpuBtn = document.getElementById("modeCpu");
 const difficultyEl = document.getElementById("difficulty");
 const diffBtns = document.querySelectorAll(".diff-btn");
+const undoBtn = document.getElementById("undo");
 
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
@@ -20,6 +21,9 @@ let gameOver = false;
 let vsComputer = false;
 let difficulty = "medium"; // easy | medium | hard
 let scores = { X: 0, O: 0, Draw: 0 };
+let moveHistory = []; // [{ index, player }] in the order moves were played
+let roundResult = null; // "X" | "O" | "Draw" once the round has ended
+let cpuTimer = null;
 
 function setStatus(text) {
   statusEl.textContent = text;
@@ -40,8 +44,13 @@ function checkWinner() {
   return null;
 }
 
+function updateUndo() {
+  undoBtn.disabled = moveHistory.length === 0;
+}
+
 function endRound(winner, line) {
   gameOver = true;
+  roundResult = winner || "Draw";
   cells.forEach((cell) => (cell.disabled = true));
   if (winner) {
     line.forEach((i) => cells[i].classList.add("win"));
@@ -52,14 +61,60 @@ function endRound(winner, line) {
     setStatus("It's a draw! 🤝");
   }
   updateScores();
+  updateUndo();
 }
 
 function placeMark(index, player) {
   board[index] = player;
+  moveHistory.push({ index, player });
   const cell = cells[index];
   cell.textContent = player;
   cell.classList.add(player.toLowerCase());
   cell.disabled = true;
+  updateUndo();
+}
+
+// Undo the last move. In Vs Computer mode this takes back the computer's
+// reply together with your move, so it is your turn again. Undo also works
+// after a win/draw: the score point is returned and play can continue.
+function undoMove() {
+  if (!moveHistory.length) return;
+  if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
+
+  if (gameOver && roundResult) {
+    scores[roundResult] = Math.max(0, scores[roundResult] - 1);
+    roundResult = null;
+    gameOver = false;
+    cells.forEach((cell, i) => {
+      cell.classList.remove("win");
+      cell.disabled = board[i] !== "";
+    });
+    updateScores();
+  }
+
+  const removeLast = () => {
+    const last = moveHistory.pop();
+    board[last.index] = "";
+    const cell = cells[last.index];
+    cell.textContent = "";
+    cell.className = "cell";
+    cell.disabled = false;
+    return last;
+  };
+
+  let last = removeLast();
+  // Vs Computer: if the computer just replied, also take back your move.
+  if (vsComputer && last.player === "O" && moveHistory.length) {
+    last = removeLast();
+  }
+
+  currentPlayer = last.player;
+  if (vsComputer) {
+    setStatus("Your turn (X)");
+  } else {
+    setStatus(`Player ${currentPlayer}'s turn`);
+  }
+  updateUndo();
 }
 
 function emptyCells() {
@@ -139,7 +194,8 @@ function handleMove(index) {
   setStatus(vsComputer ? "Computer's turn..." : `Player ${currentPlayer}'s turn`);
 
   if (vsComputer && currentPlayer === "O" && !gameOver) {
-    setTimeout(() => {
+    cpuTimer = setTimeout(() => {
+      cpuTimer = null;
       const move = computerMove();
       placeMark(move, "O");
       const cpuResult = checkWinner();
@@ -152,9 +208,13 @@ function handleMove(index) {
 }
 
 function startRound() {
+  if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
   board = Array(9).fill("");
   currentPlayer = "X";
   gameOver = false;
+  moveHistory = [];
+  roundResult = null;
+  updateUndo();
   cells.forEach((cell) => {
     cell.textContent = "";
     cell.className = "cell";
@@ -181,6 +241,13 @@ cells.forEach((cell) => {
   cell.addEventListener("click", () => handleMove(Number(cell.dataset.index)));
 });
 
+undoBtn.addEventListener("click", undoMove);
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+    e.preventDefault();
+    undoMove();
+  }
+});
 document.getElementById("restart").addEventListener("click", startRound);
 document.getElementById("resetScores").addEventListener("click", () => {
   scores = { X: 0, O: 0, Draw: 0 };
