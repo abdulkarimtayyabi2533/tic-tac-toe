@@ -8,6 +8,7 @@ const modeCpuBtn = document.getElementById("modeCpu");
 const difficultyEl = document.getElementById("difficulty");
 const diffBtns = document.querySelectorAll(".diff-btn");
 const undoBtn = document.getElementById("undo");
+const statsEl = document.getElementById("stats");
 
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
@@ -20,7 +21,21 @@ let currentPlayer = "X";
 let gameOver = false;
 let vsComputer = false;
 let difficulty = "medium"; // easy | medium | hard
-let scores = { X: 0, O: 0, Draw: 0 };
+const SCORES_KEY = "tic-tac-toe-scores-v1";
+
+// Win statistics are saved in localStorage, so scores survive a refresh
+// or closing the tab. Corrupt/missing data falls back to zeroes.
+function loadScores() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SCORES_KEY));
+    const clean = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
+    return { X: clean(saved?.X), O: clean(saved?.O), Draw: clean(saved?.Draw) };
+  } catch {
+    return { X: 0, O: 0, Draw: 0 };
+  }
+}
+
+let scores = loadScores();
 let moveHistory = []; // [{ index, player }] in the order moves were played
 let roundResult = null; // "X" | "O" | "Draw" once the round has ended
 let cpuTimer = null;
@@ -29,10 +44,27 @@ function setStatus(text) {
   statusEl.textContent = text;
 }
 
+// Every score change goes through here (win, draw, undo-after-result and
+// Reset Scores), so the saved copy in localStorage always matches the
+// scoreboard — a reset or an undone point never comes back after refresh.
 function updateScores() {
   scoreXEl.textContent = scores.X;
   scoreOEl.textContent = scores.O;
   scoreDrawEl.textContent = scores.Draw;
+  try {
+    localStorage.setItem(SCORES_KEY, JSON.stringify(scores));
+  } catch {
+    // Storage unavailable (e.g. private mode) — scores still work in memory.
+  }
+  const total = scores.X + scores.O + scores.Draw;
+  if (!total) {
+    statsEl.textContent = "📊 No games finished yet — win statistics will appear here.";
+  } else {
+    const pct = (v) => Math.round((v / total) * 100);
+    statsEl.textContent =
+      `📊 Games played: ${total} · X wins ${pct(scores.X)}% · ` +
+      `O wins ${pct(scores.O)}% · Draws ${pct(scores.Draw)}%`;
+  }
 }
 
 function checkWinner() {
@@ -260,4 +292,5 @@ diffBtns.forEach((btn) => {
   btn.addEventListener("click", () => setDifficulty(btn.dataset.level));
 });
 
+updateScores(); // show saved win statistics from previous visits
 startRound();
