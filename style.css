@@ -183,6 +183,19 @@ h1 {
   cursor: default;
 }
 
+/* Keyboard-play hint: faint key number (1-9) shown in empty cells */
+.cell.hint {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(146, 64, 14, 0.45);
+}
+
+.keyboard-hint {
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: #92400e;
+}
+
 @keyframes pop {
   0% { transform: scale(0.4); opacity: 0; }
   60% { transform: scale(1.15); opacity: 1; }
