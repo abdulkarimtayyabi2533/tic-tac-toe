@@ -96,11 +96,23 @@ function endRound(winner, line) {
   updateUndo();
 }
 
+// Keyboard play: keys 1-9 map to cells in reading order (1 = top-left,
+// 5 = centre, 9 = bottom-right). Empty cells show their key number as a
+// faint hint so players can see which key plays where; the hint is
+// replaced by the mark when played and restored when a cell empties again.
+function showHint(index) {
+  const cell = cells[index];
+  cell.textContent = String(index + 1);
+  cell.className = "cell hint";
+  cell.disabled = false;
+}
+
 function placeMark(index, player) {
   board[index] = player;
   moveHistory.push({ index, player });
   const cell = cells[index];
   cell.textContent = player;
+  cell.classList.remove("hint");
   cell.classList.add(player.toLowerCase());
   cell.disabled = true;
   updateUndo();
@@ -127,10 +139,7 @@ function undoMove() {
   const removeLast = () => {
     const last = moveHistory.pop();
     board[last.index] = "";
-    const cell = cells[last.index];
-    cell.textContent = "";
-    cell.className = "cell";
-    cell.disabled = false;
+    showHint(last.index); // number hint comes back as the cell empties
     return last;
   };
 
@@ -247,11 +256,7 @@ function startRound() {
   moveHistory = [];
   roundResult = null;
   updateUndo();
-  cells.forEach((cell) => {
-    cell.textContent = "";
-    cell.className = "cell";
-    cell.disabled = false;
-  });
+  cells.forEach((cell, i) => showHint(i));
   setStatus(vsComputer ? "Your turn (X)" : "Player X's turn");
 }
 
@@ -278,6 +283,15 @@ document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
     e.preventDefault();
     undoMove();
+    return;
+  }
+  // Keyboard play (keys 1-9). Ignore modified keys (Ctrl/Cmd+1..9 switch
+  // browser tabs) and key auto-repeat, so holding a key down cannot fire
+  // repeated moves. handleMove's own guards reject occupied cells, moves
+  // after game over, and moves during the computer's turn.
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.key >= "1" && e.key <= "9") {
+    handleMove(Number(e.key) - 1);
   }
 });
 document.getElementById("restart").addEventListener("click", startRound);
