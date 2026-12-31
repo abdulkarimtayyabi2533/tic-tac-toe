@@ -11,6 +11,7 @@ A simple Tic Tac Toe game built with HTML, CSS, and JavaScript.
   - **Hard** — perfect minimax play, it can never lose (best result is a draw)
 - **Undo Move** — take back the last move (button or Ctrl+Z); in Vs Computer mode it removes the computer's reply and your move together, and it also works after a win/draw (the score point is returned)
 - **Win statistics** — scores are saved in `localStorage`, so they survive a refresh or closing the tab; a stats line under the scoreboard shows total games played and X / O / draw percentages (Reset Scores and Undo after a result update the saved record too)
+- **Keyboard play** — press keys **1–9** to place your mark (1 = top-left, 5 = centre, 9 = bottom-right); empty cells show their key number as a faint hint, and Ctrl+Z undoes
 - Scoreboard for X, O, and draws
 - Winning line highlight
 - Restart round and reset scores
